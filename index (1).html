@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Wi-Fi por Celular | Cooperativa Las Varillas - Servicio de Internet</title>
+  <style>
+    :root {
+      --verde-coop: #6db33f;
+      --verde-oscuro: #1b6535;
+      --azul-oscuro: #1e293b;
+      --gris-fondo: #f4f6f8;
+      --blanco: #ffffff;
+      --borde: #dce2e8;
+      --amarillo-bg: #fef9e7;
+      --amarillo-borde: #f5b041;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--gris-fondo);
+      color: var(--azul-oscuro);
+      line-height: 1.5;
+      padding: 20px 12px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--blanco);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--borde);
+    }
+
+    .header {
+      background: var(--blanco);
+      padding: 22px 24px 18px;
+      border-bottom: 3px solid var(--verde-coop);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-svg {
+      width: 68px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .brand-text h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #111827;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #374151;
+      line-height: 1.2;
+    }
+
+    .brand-text .servicio {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1b6535 0%, #2e8b57 100%);
+      color: var(--blanco);
+      padding: 22px 24px;
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .form-section {
+      padding: 24px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      font-size: 0.95rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      color: #111827;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--verde-coop);
+      background-color: #ffffff;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .count-hint {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      border: 2px solid var(--borde);
+      border-radius: 10px;
+      background-color: #fff;
+      color: #111827;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--verde-coop);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-card {
+      border: 2px solid var(--borde);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .radio-card input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .radio-card.active {
+      border-color: var(--verde-coop);
+      background-color: #f2f9ed;
+    }
+
+    .radio-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: block;
+      color: #111827;
+    }
+
+    .radio-desc {
+      font-size: 0.78rem;
+      color: #4b5563;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .result-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 8px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-tech {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .speed-display {
+      text-align: center;
+      padding: 14px 10px;
+      background: var(--blanco);
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      margin-bottom: 14px;
+    }
+
+    .speed-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .speed-value {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--verde-oscuro);
+      margin: 4px 0;
+    }
+
+    .speed-sub {
+      font-size: 0.86rem;
+      color: #475569;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--verde-coop), var(--verde-oscuro));
+      width: 50%;
+      transition: width 0.35s ease;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-item {
+      background: var(--blanco);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+    }
+
+    .detail-item span {
+      display: block;
+      font-size: 0.76rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .detail-item strong {
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    .advice-box {
+      background: var(--amarillo-bg);
+      border-left: 4px solid var(--amarillo-borde);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .advice-box strong {
+      color: #9a6700;
+    }
+
+    .footer-note {
+      padding: 16px 24px 22px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--borde);
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    .footer-note ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .footer-note li {
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 520px) {
+      .radio-group, .details-grid {
+        grid-template-columns: 1fr;
+      }
+      .speed-value {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <svg class="logo-svg" viewBox="0 0 120 95" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Cooperativa Las Varillas">
+        <polygon points="34,6 8,66 60,66" fill="#84cc16" />
+        <rect x="30" y="66" width="8" height="12" fill="#84cc16" />
+        <polygon points="82,6 56,66 108,66" fill="#84cc16" />
+        <rect x="78" y="66" width="8" height="12" fill="#84cc16" />
+        <rect x="6" y="78" width="15" height="6" fill="#ef4444" />
+        <rect x="21" y="78" width="15" height="6" fill="#f97316" />
+        <rect x="36" y="78" width="15" height="6" fill="#eab308" />
+        <rect x="51" y="78" width="16" height="6" fill="#22c55e" />
+        <rect x="67" y="78" width="15" height="6" fill="#06b6d4" />
+        <rect x="82" y="78" width="15" height="6" fill="#2563eb" />
+        <rect x="97" y="78" width="17" height="6" fill="#7c3aed" />
+      </svg>
+      <div class="brand-text">
+        <h2>COOPERATIVA</h2>
+        <p>DE ENERGÍA ELÉCTRICA<br>Y OTROS SERVICIOS PÚBLICOS LAS VARILLAS LTDA.</p>
+        <span class="servicio">Servicio de Internet</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>¿Cuánto mide tu celular por Wi-Fi?</h1>
+    <p>Buscá tu modelo exacto de teléfono para conocer la velocidad máxima real que soporta su antena.</p>
+  </div>
+
+  <div class="form-section">
+    <div class="field">
+      <label for="phoneSearch">1. Buscá o elegí tu modelo exacto de celular:</label>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="phoneSearch"
+          class="search-input"
+          placeholder="Escribí tu modelo (ej: Moto G54, Galaxy A14, iPhone 13, Redmi Note 12...)"
+          oninput="filtrarModelos()"
+        />
+      </div>
+      <select id="phoneModel" onchange="calcular()"></select>
+      <div class="count-hint">
+        <span id="matchCount">Cargando catálogo...</span>
+        <span>Modelos individuales ordenados por marca</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="planSpeed">2. Velocidad de tu plan de Internet:</label>
+      <select id="planSpeed" onchange="calcular()">
+        <option value="100">Plan 100 Mbps</option>
+        <option value="200">Plan 200 Mbps</option>
+        <option value="300" selected>Plan 300 Mbps</option>
+        <option value="500">Plan 500 Mbps</option>
+        <option value="1000">Plan 1000 Mbps (1 Giga)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>3. ¿A qué banda Wi-Fi estás conectado?</label>
+      <div class="radio-group">
+        <label class="radio-card active" id="card5g">
+          <input type="radio" name="band" value="5" checked onchange="setBand('5')" />
+          <span class="radio-title">Red 5 GHz (Recomendada)</span>
+          <span class="radio-desc">Máxima velocidad, menor alcance</span>
+        </label>
+        <label class="radio-card" id="card24g">
+          <input type="radio" name="band" value="24" onchange="setBand('24')" />
+          <span class="radio-title">Red 2.4 GHz (Común)</span>
+          <span class="radio-desc">Mayor alcance, menor velocidad</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="distance">4. Distancia y obstáculos hasta el router:</label>
+      <select id="distance" onchange="calcular()">
+        <option value="close" selected>En la misma habitación (0 a 5 metros, sin paredes)</option>
+        <option value="medium">Habitación contigua (5 a 10 metros, 1 pared)</option>
+        <option value="far">Alejado (10 a 15 metros, 2 paredes o pasillo)</option>
+        <option value="veryfar">Otra planta o fondo de la casa (+15 metros, 3 o más paredes)</option>
+      </select>
+    </div>
+
+    <div class="result-box">
+      <div class="result-header">
+        <span style="font-weight:700; font-size:0.92rem;">Resultado estimado en tu teléfono:</span>
+        <span class="badge-tech" id="chipBadge">Wi-Fi 5</span>
+      </div>
+
+      <div class="speed-display">
+        <div class="speed-label">Velocidad máxima real esperada</div>
+        <div class="speed-value" id="speedResult">250 - 300 Mbps</div>
+        <div class="speed-sub" id="speedNote">Aprovechás el 100% de tu plan contratado.</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="speedBar"></div>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span>Tope físico del celular</span>
+          <strong id="phoneCap">Hasta 450 Mbps</strong>
+        </div>
+        <div class="detail-item">
+          <span>Calidad de señal esperada</span>
+          <strong id="signalQuality">Excelente (100%)</strong>
+        </div>
+      </div>
+
+      <div class="advice-box" id="adviceText">
+        <strong>Consejo:</strong> Estás en la ubicación ideal para medir con la app Speedtest.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <strong>Recordá estas 3 claves de tu servicio:</strong>
+    <ul>
+      <li><strong>Velocidad no es cobertura:</strong> Aumentar los megas de tu plan no hace que el Wi-Fi atraviese más paredes.</li>
+      <li><strong>Ampliadores o Mesh:</strong> Si necesitás llevar señal a otra habitación, usá equipos <strong>Doble Banda (2.4 y 5 GHz)</strong> acordes a tu router.</li>
+      <li><strong>La mejor medición:</strong> Para comprobar el 100% de tu velocidad contratada, medí siempre con <strong>cable de red Gigabit (Cat 5e/6)</strong> conectado a una <strong>placa de red Gigabit (1000 Mbps)</strong>.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // Todos los modelos desagrupados uno por uno
+  const RAW_MODELS = {
+    "Motorola": [
+      ["Motorola Moto E4 (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto E5 (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto E6 (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto E6s (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto E7 (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto E7i Power (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto E13", "wifi5_1x1_basic"],
+      ["Motorola Moto E14", "wifi5_1x1_basic"],
+      ["Motorola Moto E20", "wifi5_1x1_basic"],
+      ["Motorola Moto E22", "wifi5_1x1_basic"],
+      ["Motorola Moto E32", "wifi5_1x1_basic"],
+      ["Motorola Moto E40", "wifi5_1x1_basic"],
+      ["Motorola Moto G4 (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto G5 (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto G6 (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto G7 Play (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto G8 Play (Solo 2.4 GHz)", "wifi4"],
+      ["Motorola Moto G8 Power", "wifi5_1x1_basic"],
+      ["Motorola Moto G9 Play", "wifi5_1x1_mid"],
+      ["Motorola Moto G9 Plus", "wifi5_1x1_mid"],
+      ["Motorola Moto G04", "wifi5_1x1_basic"],
+      ["Motorola Moto G04s", "wifi5_1x1_basic"],
+      ["Motorola Moto G05", "wifi5_1x1_basic"],
+      ["Motorola Moto G13", "wifi5_1x1_basic"],
+      ["Motorola Moto G14", "wifi5_1x1_basic"],
+      ["Motorola Moto G15", "wifi5_1x1_basic"],
+      ["Motorola Moto G20", "wifi5_1x1_basic"],
+      ["Motorola Moto G22", "wifi5_1x1_basic"],
+      ["Motorola Moto G23", "wifi5_1x1_basic"],
+      ["Motorola Moto G24", "wifi5_1x1_basic"],
+      ["Motorola Moto G24 Power", "wifi5_1x1_basic"],
+      ["Motorola Moto G30", "wifi5_1x1_mid"],
+      ["Motorola Moto G31", "wifi5_1x1_mid"],
+      ["Motorola Moto G32", "wifi5_1x1_mid"],
+      ["Motorola Moto G34 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G35 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G41", "wifi5_1x1_mid"],
+      ["Motorola Moto G42", "wifi5_1x1_mid"],
+      ["Motorola Moto G51 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G52", "wifi5_1x1_mid"],
+      ["Motorola Moto G53 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G54 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G55 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G60", "wifi5_1x1_mid"],
+      ["Motorola Moto G60s", "wifi5_1x1_mid"],
+      ["Motorola Moto G71 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G72", "wifi5_1x1_mid"],
+      ["Motorola Moto G73 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G75 5G", "wifi6_2x2"],
+      ["Motorola Moto G82 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G84 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G85 5G", "wifi5_1x1_mid"],
+      ["Motorola Moto G100", "wifi6_2x2"],
+      ["Motorola Moto G200 5G", "wifi6e_2x2"],
+      ["Motorola One", "wifi5_1x1_mid"],
+      ["Motorola One Vision", "wifi5_1x1_mid"],
+      ["Motorola One Action", "wifi5_1x1_mid"],
+      ["Motorola One Fusion", "wifi5_1x1_basic"],
+      ["Motorola One Hyper", "wifi5_1x1_mid"],
+      ["Motorola Edge 20", "wifi6_2x2"],
+      ["Motorola Edge 20 Lite", "wifi5_1x1_mid"],
+      ["Motorola Edge 20 Pro", "wifi6_2x2"],
+      ["Motorola Edge 30", "wifi6e_2x2"],
+      ["Motorola Edge 30 Neo", "wifi5_1x1_mid"],
+      ["Motorola Edge 30 Fusion", "wifi6e_2x2"],
+      ["Motorola Edge 30 Pro", "wifi6e_2x2"],
+      ["Motorola Edge 30 Ultra", "wifi6e_2x2"],
+      ["Motorola Edge 40", "wifi6_2x2"],
+      ["Motorola Edge 40 Neo", "wifi6e_2x2"],
+      ["Motorola Edge 40 Pro", "wifi7_2x2"],
+      ["Motorola Edge 50", "wifi6e_2x2"],
+      ["Motorola Edge 50 Fusion", "wifi5_1x1_mid"],
+      ["Motorola Edge 50 Pro", "wifi6e_2x2"],
+      ["Motorola Edge 50 Ultra", "wifi7_2x2"],
+      ["Motorola Razr 40", "wifi6e_2x2"],
+      ["Motorola Razr 40 Ultra", "wifi6e_2x2"],
+      ["Motorola Razr 50", "wifi6e_2x2"],
+      ["Motorola Razr 50 Ultra", "wifi7_2x2"]
+    ],
+    "Samsung": [
+      ["Samsung Galaxy J2 Core (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J2 Prime (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J4 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J4+ (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J5 Prime (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J6 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J6+ (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J7 Prime (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J7 Neo (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy J8 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A01 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A02 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A02s (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A03 Core (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A03", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A03s (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A04", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A04e (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A04s", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A05", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A05s", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A06", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A10 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A10s (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A11 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A12 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A13", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A14", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A15", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A16", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A20 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy A21s", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A22", "wifi5_1x1_basic"],
+      ["Samsung Galaxy A23", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A24", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A25 5G", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A30", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A31", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A32", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A33 5G", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A34 5G", "wifi5_2x2"],
+      ["Samsung Galaxy A35 5G", "wifi6_2x2"],
+      ["Samsung Galaxy A50", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A51", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A52", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A52s 5G", "wifi6_2x2"],
+      ["Samsung Galaxy A53 5G", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A54 5G", "wifi6_2x2", true],
+      ["Samsung Galaxy A55 5G", "wifi6_2x2"],
+      ["Samsung Galaxy A70", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A71", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A72", "wifi5_1x1_mid"],
+      ["Samsung Galaxy A73 5G", "wifi6_2x2"],
+      ["Samsung Galaxy M12 (Solo 2.4 GHz)", "wifi4"],
+      ["Samsung Galaxy M13", "wifi5_1x1_basic"],
+      ["Samsung Galaxy M14 5G", "wifi5_1x1_basic"],
+      ["Samsung Galaxy M23 5G", "wifi5_1x1_mid"],
+      ["Samsung Galaxy M33 5G", "wifi5_1x1_mid"],
+      ["Samsung Galaxy M34 5G", "wifi5_1x1_mid"],
+      ["Samsung Galaxy M53 5G", "wifi5_1x1_mid"],
+      ["Samsung Galaxy M54 5G", "wifi6_2x2"],
+      ["Samsung Galaxy S8", "wifi5_2x2"],
+      ["Samsung Galaxy S8+", "wifi5_2x2"],
+      ["Samsung Galaxy S9", "wifi5_2x2"],
+      ["Samsung Galaxy S9+", "wifi5_2x2"],
+      ["Samsung Galaxy S10", "wifi6_2x2"],
+      ["Samsung Galaxy S10e", "wifi6_2x2"],
+      ["Samsung Galaxy S10+", "wifi6_2x2"],
+      ["Samsung Galaxy Note 9", "wifi5_2x2"],
+      ["Samsung Galaxy Note 10", "wifi6_2x2"],
+      ["Samsung Galaxy Note 10+", "wifi6_2x2"],
+      ["Samsung Galaxy Note 20", "wifi6_2x2"],
+      ["Samsung Galaxy Note 20 Ultra", "wifi6_2x2"],
+      ["Samsung Galaxy S20", "wifi6_2x2"],
+      ["Samsung Galaxy S20 FE", "wifi6_2x2"],
+      ["Samsung Galaxy S20+", "wifi6_2x2"],
+      ["Samsung Galaxy S20 Ultra", "wifi6_2x2"],
+      ["Samsung Galaxy S21", "wifi6_2x2"],
+      ["Samsung Galaxy S21 FE", "wifi6_2x2"],
+      ["Samsung Galaxy S21+", "wifi6_2x2"],
+      ["Samsung Galaxy S21 Ultra", "wifi6_2x2"],
+      ["Samsung Galaxy S22", "wifi6e_2x2"],
+      ["Samsung Galaxy S22+", "wifi6e_2x2"],
+      ["Samsung Galaxy S22 Ultra", "wifi6e_2x2"],
+      ["Samsung Galaxy S23", "wifi6e_2x2"],
+      ["Samsung Galaxy S23 FE", "wifi6e_2x2"],
+      ["Samsung Galaxy S23+", "wifi6e_2x2"],
+      ["Samsung Galaxy S23 Ultra", "wifi6e_2x2"],
+      ["Samsung Galaxy S24", "wifi6e_2x2"],
+      ["Samsung Galaxy S24 FE", "wifi6e_2x2"],
+      ["Samsung Galaxy S24+", "wifi6e_2x2"],
+      ["Samsung Galaxy S24 Ultra", "wifi7_2x2"],
+      ["Samsung Galaxy Z Flip 3", "wifi6_2x2"],
+      ["Samsung Galaxy Z Flip 4", "wifi6_2x2"],
+      ["Samsung Galaxy Z Flip 5", "wifi6e_2x2"],
+      ["Samsung Galaxy Z Flip 6", "wifi6e_2x2"],
+      ["Samsung Galaxy Z Fold 3", "wifi6e_2x2"],
+      ["Samsung Galaxy Z Fold 4", "wifi6e_2x2"],
+      ["Samsung Galaxy Z Fold 5", "wifi6e_2x2"],
+      ["Samsung Galaxy Z Fold 6", "wifi6e_2x2"]
+    ],
+    "Apple iPhone": [
+      ["iPhone 6", "wifi5_1x1_mid"],
+      ["iPhone 6 Plus", "wifi5_1x1_mid"],
+      ["iPhone 6s", "wifi5_2x2"],
+      ["iPhone 6s Plus", "wifi5_2x2"],
+      ["iPhone SE (1ra Gen - 2016)", "wifi5_1x1_mid"],
+      ["iPhone 7", "wifi5_2x2"],
+      ["iPhone 7 Plus", "wifi5_2x2"],
+      ["iPhone 8", "wifi5_2x2"],
+      ["iPhone 8 Plus", "wifi5_2x2"],
+      ["iPhone X", "wifi5_2x2"],
+      ["iPhone XR", "wifi5_2x2"],
+      ["iPhone XS", "wifi5_2x2"],
+      ["iPhone XS Max", "wifi5_2x2"],
+      ["iPhone 11", "wifi6_2x2"],
+      ["iPhone 11 Pro", "wifi6_2x2"],
+      ["iPhone 11 Pro Max", "wifi6_2x2"],
+      ["iPhone SE (2da Gen - 2020)", "wifi6_2x2"],
+      ["iPhone SE (3ra Gen - 2022)", "wifi6_2x2"],
+      ["iPhone 12", "wifi6_2x2"],
+      ["iPhone 12 Mini", "wifi6_2x2"],
+      ["iPhone 12 Pro", "wifi6_2x2"],
+      ["iPhone 12 Pro Max", "wifi6_2x2"],
+      ["iPhone 13", "wifi6_2x2"],
+      ["iPhone 13 Mini", "wifi6_2x2"],
+      ["iPhone 13 Pro", "wifi6_2x2"],
+      ["iPhone 13 Pro Max", "wifi6_2x2"],
+      ["iPhone 14", "wifi6_2x2"],
+      ["iPhone 14 Plus", "wifi6_2x2"],
+      ["iPhone 14 Pro", "wifi6_2x2"],
+      ["iPhone 14 Pro Max", "wifi6_2x2"],
+      ["iPhone 15", "wifi6_2x2"],
+      ["iPhone 15 Plus", "wifi6_2x2"],
+      ["iPhone 15 Pro", "wifi6e_2x2"],
+      ["iPhone 15 Pro Max", "wifi6e_2x2"],
+      ["iPhone 16", "wifi7_2x2"],
+      ["iPhone 16 Plus", "wifi7_2x2"],
+      ["iPhone 16 Pro", "wifi7_2x2"],
+      ["iPhone 16 Pro Max", "wifi7_2x2"]
+    ],
+    "Xiaomi / Redmi / POCO": [
+      ["Xiaomi Redmi 7A (Solo 2.4 GHz)", "wifi4"],
+      ["Xiaomi Redmi 8A (Solo 2.4 GHz)", "wifi4"],
+      ["Xiaomi Redmi 9A (Solo 2.4 GHz)", "wifi4"],
+      ["Xiaomi Redmi 9C (Solo 2.4 GHz)", "wifi4"],
+      ["Xiaomi Redmi 10A (Solo 2.4 GHz)", "wifi4"],
+      ["Xiaomi Redmi A1 (Solo 2.4 GHz)", "wifi4"],
+      ["Xiaomi Redmi A2 (Solo 2.4 GHz)", "wifi4"],
+      ["Xiaomi Redmi A3 (Solo 2.4 GHz)", "wifi4"],
+      ["Xiaomi Redmi 9", "wifi5_1x1_basic"],
+      ["Xiaomi Redmi 10", "wifi5_1x1_basic"],
+      ["Xiaomi Redmi 10C", "wifi5_1x1_basic"],
+      ["Xiaomi Redmi 12", "wifi5_1x1_basic"],
+      ["Xiaomi Redmi 12C", "wifi5_1x1_basic"],
+      ["Xiaomi Redmi 13", "wifi5_1x1_basic"],
+      ["Xiaomi Redmi 13C", "wifi5_1x1_basic"],
+      ["Xiaomi Redmi 14C", "wifi5_1x1_basic"],
+      ["Xiaomi Redmi Note 8", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 9", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 9S", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 9 Pro", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 10", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 10S", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 10 Pro", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 11", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 11S", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 11 Pro", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 12", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 12S", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 12 Pro", "wifi6_2x2"],
+      ["Xiaomi Redmi Note 12 Pro+", "wifi6_2x2"],
+      ["Xiaomi Redmi Note 13", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 13 Pro", "wifi5_1x1_mid"],
+      ["Xiaomi Redmi Note 13 Pro+ 5G", "wifi6_2x2"],
+      ["Xiaomi POCO C40", "wifi5_1x1_basic"],
+      ["Xiaomi POCO C55", "wifi5_1x1_basic"],
+      ["Xiaomi POCO C65", "wifi5_1x1_basic"],
+      ["Xiaomi POCO M4 Pro", "wifi5_1x1_mid"],
+      ["Xiaomi POCO M5", "wifi5_1x1_mid"],
+      ["Xiaomi POCO M5s", "wifi5_1x1_mid"],
+      ["Xiaomi POCO M6 Pro", "wifi5_1x1_mid"],
+      ["Xiaomi POCO X3 Pro", "wifi5_2x2"],
+      ["Xiaomi POCO X4 Pro 5G", "wifi5_1x1_mid"],
+      ["Xiaomi POCO X5 Pro 5G", "wifi6_2x2"],
+      ["Xiaomi POCO X6 5G", "wifi6_2x2"],
+      ["Xiaomi POCO X6 Pro 5G", "wifi6_2x2"],
+      ["Xiaomi POCO F4", "wifi6_2x2"],
+      ["Xiaomi POCO F5", "wifi6_2x2"],
+      ["Xiaomi POCO F6", "wifi6_2x2"],
+      ["Xiaomi 11T", "wifi6_2x2"],
+      ["Xiaomi 11T Pro", "wifi6_2x2"],
+      ["Xiaomi 12", "wifi6_2x2"],
+      ["Xiaomi 12T", "wifi6_2x2"],
+      ["Xiaomi 12 Pro", "wifi6_2x2"],
+      ["Xiaomi 13", "wifi6e_2x2"],
+      ["Xiaomi 13T", "wifi6_2x2"],
+      ["Xiaomi 13 Pro", "wifi6e_2x2"],
+      ["Xiaomi 14", "wifi7_2x2"],
+      ["Xiaomi 14T", "wifi6e_2x2"],
+      ["Xiaomi 14 Ultra", "wifi7_2x2"]
+    ],
+    "TCL / ZTE / Alcatel / Nokia": [
+      ["Alcatel 1 (Solo 2.4 GHz)", "wifi4"],
+      ["Alcatel 1B (Solo 2.4 GHz)", "wifi4"],
+      ["Alcatel 1SE (Solo 2.4 GHz)", "wifi4"],
+      ["Alcatel 3H (Solo 2.4 GHz)", "wifi4"],
+      ["TCL 20E (Solo 2.4 GHz)", "wifi4"],
+      ["TCL 20SE", "wifi5_1x1_basic"],
+      ["TCL 20L", "wifi5_1x1_mid"],
+      ["TCL 20 Pro 5G", "wifi5_1x1_mid"],
+      ["TCL 305i (Solo 2.4 GHz)", "wifi4"],
+      ["TCL 306 (Solo 2.4 GHz)", "wifi4"],
+      ["TCL 30 SE", "wifi5_1x1_basic"],
+      ["TCL 30+", "wifi5_1x1_basic"],
+      ["TCL 403 (Solo 2.4 GHz)", "wifi4"],
+      ["TCL 405 (Solo 2.4 GHz)", "wifi4"],
+      ["TCL 406 (Solo 2.4 GHz)", "wifi4"],
+      ["TCL 408", "wifi5_1x1_basic"],
+      ["TCL 40 SE", "wifi5_1x1_basic"],
+      ["TCL 40 NXTPAPER", "wifi5_1x1_basic"],
+      ["TCL 501", "wifi5_1x1_basic"],
+      ["TCL 505", "wifi5_1x1_basic"],
+      ["TCL 50 SE", "wifi5_1x1_mid"],
+      ["TCL 50 Pro NXTPAPER", "wifi5_1x1_mid"],
+      ["ZTE Blade A31 (Solo 2.4 GHz)", "wifi4"],
+      ["ZTE Blade A51 (Solo 2.4 GHz)", "wifi4"],
+      ["ZTE Blade A52 (Solo 2.4 GHz)", "wifi4"],
+      ["ZTE Blade A53 (Solo 2.4 GHz)", "wifi4"],
+      ["ZTE Blade A54", "wifi5_1x1_basic"],
+      ["ZTE Blade A71", "wifi5_1x1_basic"],
+      ["ZTE Blade A72", "wifi5_1x1_basic"],
+      ["ZTE Blade A73", "wifi5_1x1_basic"],
+      ["ZTE Blade V30", "wifi5_1x1_basic"],
+      ["ZTE Blade V40", "wifi5_1x1_basic"],
+      ["ZTE Blade V40 Vita", "wifi5_1x1_basic"],
+      ["ZTE Blade V50 Design", "wifi5_1x1_basic"],
+      ["Nokia C21 (Solo 2.4 GHz)", "wifi4"],
+      ["Nokia C31 (Solo 2.4 GHz)", "wifi4"],
+      ["Nokia C32 (Solo 2.4 GHz)", "wifi4"],
+      ["Nokia G10 (Solo 2.4 GHz)", "wifi4"],
+      ["Nokia G20 (Solo 2.4 GHz)", "wifi4"],
+      ["Nokia G21 (Solo 2.4 GHz)", "wifi4"],
+      ["Nokia G50 5G", "wifi6_2x2"],
+      ["Nokia G60 5G", "wifi6_2x2"]
+    ],
+    "Realme / Oppo / Vivo / Huawei": [
+      ["Realme C11 (Solo 2.4 GHz)", "wifi4"],
+      ["Realme C21Y (Solo 2.4 GHz)", "wifi4"],
+      ["Realme C30 (Solo 2.4 GHz)", "wifi4"],
+      ["Realme C33", "wifi5_1x1_basic"],
+      ["Realme C35", "wifi5_1x1_basic"],
+      ["Realme C51", "wifi5_1x1_basic"],
+      ["Realme C53", "wifi5_1x1_basic"],
+      ["Realme C55", "wifi5_1x1_basic"],
+      ["Realme C67", "wifi5_1x1_basic"],
+      ["Realme 8", "wifi5_1x1_mid"],
+      ["Realme 9", "wifi5_1x1_mid"],
+      ["Realme 10", "wifi5_1x1_mid"],
+      ["Realme 11", "wifi5_1x1_mid"],
+      ["Realme 11 Pro", "wifi6_2x2"],
+      ["Realme 12", "wifi5_1x1_mid"],
+      ["Realme 12+", "wifi6_2x2"],
+      ["Realme 12 Pro+", "wifi6_2x2"],
+      ["Oppo A15 (Solo 2.4 GHz)", "wifi4"],
+      ["Oppo A16", "wifi5_1x1_basic"],
+      ["Oppo A17", "wifi5_1x1_basic"],
+      ["Oppo A18", "wifi5_1x1_basic"],
+      ["Oppo A38", "wifi5_1x1_basic"],
+      ["Oppo A54", "wifi5_1x1_basic"],
+      ["Oppo A57", "wifi5_1x1_basic"],
+      ["Oppo A58", "wifi5_1x1_basic"],
+      ["Oppo A78", "wifi5_1x1_mid"],
+      ["Oppo A79", "wifi5_1x1_mid"],
+      ["Oppo Reno 7", "wifi5_1x1_mid"],
+      ["Oppo Reno 8", "wifi6_2x2"],
+      ["Oppo Reno 10", "wifi6_2x2"],
+      ["Oppo Reno 11", "wifi6_2x2"],
+      ["Oppo Reno 12", "wifi6_2x2"],
+      ["Vivo Y02 (Solo 2.4 GHz)", "wifi4"],
+      ["Vivo Y11s (Solo 2.4 GHz)", "wifi4"],
+      ["Vivo Y15s (Solo 2.4 GHz)", "wifi4"],
+      ["Vivo Y16", "wifi5_1x1_basic"],
+      ["Vivo Y17s", "wifi5_1x1_basic"],
+      ["Vivo Y21s", "wifi5_1x1_basic"],
+      ["Vivo Y22s", "wifi5_1x1_basic"],
+      ["Vivo Y27", "wifi5_1x1_mid"],
+      ["Vivo Y35", "wifi5_1x1_mid"],
+      ["Vivo Y36", "wifi5_1x1_mid"],
+      ["Vivo V21", "wifi5_1x1_mid"],
+      ["Vivo V25", "wifi6_2x2"],
+      ["Vivo V29", "wifi6_2x2"],
+      ["Vivo V30", "wifi6_2x2"],
+      ["Vivo V40", "wifi6_2x2"],
+      ["Huawei Y6 (Solo 2.4 GHz)", "wifi4"],
+      ["Huawei Y7 (Solo 2.4 GHz)", "wifi4"],
+      ["Huawei Y9 (Solo 2.4 GHz)", "wifi4"],
+      ["Huawei P20 Lite", "wifi5_1x1_mid"],
+      ["Huawei P30 Lite", "wifi5_1x1_mid"],
+      ["Huawei Nova Y61", "wifi5_1x1_basic"],
+      ["Huawei Nova Y70", "wifi5_1x1_basic"],
+      ["Huawei Nova Y90", "wifi5_1x1_basic"],
+      ["Huawei P30", "wifi5_2x2"],
+      ["Huawei P30 Pro", "wifi5_2x2"],
+      ["Huawei P40", "wifi6_2x2"],
+      ["Huawei P50", "wifi6_2x2"],
+      ["Huawei Mate 40", "wifi6_2x2"],
+      ["Huawei Nova 11", "wifi6_2x2"],
+      ["Huawei Nova 12", "wifi6_2x2"]
+    ],
+    "Genérico por Antigüedad / Gama": [
+      ["Otro celular antiguo (más de 5 años, solo capta Wi-Fi 2.4 GHz)", "wifi4"],
+      ["Otro celular económico / gama de entrada (Wi-Fi 5 - 1 antena)", "wifi5_1x1_basic"],
+      ["Otro celular gama media (Wi-Fi 5)", "wifi5_1x1_mid"],
+      ["Otro celular gama media-alta (Wi-Fi 5 Doble Antena)", "wifi5_2x2"],
+      ["Otro celular gama alta reciente (Wi-Fi 6 / 6E / 7)", "wifi6_2x2"]
+    ]
+  };
+
+  const PROFILES = {
+    wifi4: {
+      badge: "Wi-Fi 4 (Solo 2.4 GHz - 1 Antena)",
+      max5: 0,
+      max24: 55,
+      capLabel: "45 a 65 Mbps (Solo 2.4 GHz)"
+    },
+    wifi5_1x1_basic: {
+      badge: "Wi-Fi 5 (1 Antena Interna - Entrada)",
+      max5: 220,
+      max24: 70,
+      capLabel: "150 a 220 Mbps en 5 GHz"
+    },
+    wifi5_1x1_mid: {
+      badge: "Wi-Fi 5 (1 Antena Interna - Media)",
+      max5: 340,
+      max24: 85,
+      capLabel: "280 a 350 Mbps en 5 GHz"
+    },
+    wifi5_2x2: {
+      badge: "Wi-Fi 5 MIMO (2 Antenas Internas)",
+      max5: 550,
+      max24: 110,
+      capLabel: "450 a 550 Mbps en 5 GHz"
+    },
+    wifi6_2x2: {
+      badge: "Wi-Fi 6 MIMO (2 Antenas Internas)",
+      max5: 800,
+      max24: 135,
+      capLabel: "650 a 800 Mbps en 5 GHz"
+    },
+    wifi6e_2x2: {
+      badge: "Wi-Fi 6E MIMO (2 Antenas Internas)",
+      max5: 880,
+      max24: 145,
+      capLabel: "750 a 900 Mbps en 5 GHz"
+    },
+    wifi7_2x2: {
+      badge: "Wi-Fi 7 MIMO (Última Generación)",
+      max5: 940,
+      max24: 150,
+      capLabel: "850 a 950+ Mbps en 5 GHz"
+    }
+  };
+
+  function poblarSelector(filtro = "") {
+    const select = document.getElementById("phoneModel");
+    select.innerHTML = "";
+
+    const textoBuscado = filtro.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    let totalCoincidencias = 0;
+
+    Object.keys(RAW_MODELS).forEach(marca => {
+      const marcaNorm = marca.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      const coincidenciasMarca = RAW_MODELS[marca].filter(item => {
+        const nombreNorm = item[0].toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+        return !textoBuscado || nombreNorm.includes(textoBuscado) || marcaNorm.includes(textoBuscado);
+      });
+
+      if (coincidenciasMarca.length > 0) {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = marca;
+        coincidenciasMarca.forEach(item => {
+          const option = document.createElement("option");
+          option.value = item[1];
+          option.textContent = item[0];
+          if (!filtro && item[2]) {
+            option.selected = true;
+          }
+          optgroup.appendChild(option);
+          totalCoincidencias++;
+        });
+        select.appendChild(optgroup);
+      }
+    });
+
+    const hint = document.getElementById("matchCount");
+    if (totalCoincidencias === 0) {
+      const emptyOpt = document.createElement("option");
+      emptyOpt.value = "wifi5_1x1_mid";
+      emptyOpt.textContent = "No se encontró ese modelo exacto (usando Gama Media por defecto)";
+      select.appendChild(emptyOpt);
+      hint.textContent = "0 modelos exactos. Borrá el filtro o elegí por marca.";
+    } else {
+      hint.textContent = `${totalCoincidencias} modelo${totalCoincidencias === 1 ? "" : "s"} disponible${totalCoincidencias === 1 ? "" : "s"}`;
+    }
+
+    calcular();
+  }
+
+  function filtrarModelos() {
+    const filtro = document.getElementById("phoneSearch").value.trim();
+    poblarSelector(filtro);
+  }
+
+  function setBand(val) {
+    document.getElementById("card5g").classList.toggle("active", val === "5");
+    document.getElementById("card24g").classList.toggle("active", val === "24");
+    calcular();
+  }
+
+  function calcular() {
+    const profileKey = document.getElementById("phoneModel").value || "wifi5_1x1_mid";
+    const plan = parseInt(document.getElementById("planSpeed").value, 10);
+    const band = document.querySelector('input[name="band"]:checked').value;
+    const dist = document.getElementById("distance").value;
+
+    const distFactor5 = {
+      close: { mult: 1.0, quality: "Excelente (95-100%)" },
+      medium: { mult: 0.65, quality: "Buena (65-75%)" },
+      far: { mult: 0.30, quality: "Débil (25-35%)" },
+      veryfar: { mult: 0.08, quality: "Muy baja o sin señal 5 GHz" }
+    };
+
+    const distFactor24 = {
+      close: { mult: 1.0, quality: "Excelente (100%)" },
+      medium: { mult: 0.85, quality: "Muy Buena (85%)" },
+      far: { mult: 0.60, quality: "Media (60%)" },
+      veryfar: { mult: 0.35, quality: "Baja (35%)" }
+    };
+
+    const info = PROFILES[profileKey] || PROFILES.wifi5_1x1_mid;
+    document.getElementById("chipBadge").textContent = info.badge;
+    document.getElementById("phoneCap").textContent = info.capLabel;
+
+    let effectiveBand = band;
+    let forced24 = false;
+    if (profileKey === "wifi4" && band === "5") {
+      effectiveBand = "24";
+      forced24 = true;
+    }
+
+    const baseMax = effectiveBand === "5" ? info.max5 : info.max24;
+    const distInfo = effectiveBand === "5" ? distFactor5[dist] : distFactor24[dist];
+    document.getElementById("signalQuality").textContent = distInfo.quality;
+
+    const hardwareWithDist = Math.round(baseMax * distInfo.mult);
+    const finalSpeed = Math.min(plan, hardwareWithDist);
+
+    const lowRange = Math.max(5, Math.round(finalSpeed * 0.85));
+    const highRange = Math.max(8, finalSpeed);
+
+    document.getElementById("speedResult").textContent = `${lowRange} - ${highRange} Mbps`;
+
+    const pct = Math.min(100, Math.round((highRange / plan) * 100));
+    document.getElementById("speedBar").style.width = pct + "%";
+
+    const speedNote = document.getElementById("speedNote");
+    const adviceBox = document.getElementById("adviceText");
+
+    if (forced24) {
+      speedNote.textContent = "Este teléfono no capta redes 5 GHz, por lo que navega en 2.4 GHz.";
+      adviceBox.innerHTML = "<strong>Límite del equipo:</strong> Este modelo antiguo solo tiene antena Wi-Fi de 2.4 GHz, por lo que su límite físico ronda los 45-65 Mbps, sin importar cuántos megas tenga el plan.";
+    } else if (effectiveBand === "24") {
+      speedNote.textContent = "Estás usando la banda 2.4 GHz (prioriza alcance sobre velocidad).";
+      if (dist === "close" || dist === "medium") {
+        adviceBox.innerHTML = "<strong>¡Conectate a la red 5 GHz!</strong> Estás cerca del router. Si cambiás a la red Wi-Fi 5 GHz en los ajustes de tu celular, vas a multiplicar la velocidad.";
+      } else {
+        adviceBox.innerHTML = "<strong>Buena elección para distancia:</strong> A esta distancia la red 2.4 GHz llega más estable, pero si querés máxima velocidad en esa habitación necesitás un <strong>Repetidor o Sistema Mesh Doble Banda</strong>.";
+      }
+    } else {
+      if (dist === "far" || dist === "veryfar") {
+        speedNote.textContent = "La señal 5 GHz pierde mucha fuerza al atravesar varias paredes.";
+        adviceBox.innerHTML = "<strong>Recomendación de cobertura:</strong> Aumentar los megas del plan no hará que la señal llegue más lejos. Colocá un <strong>Repetidor Doble Banda</strong> a mitad de camino o instalá un <strong>Sistema Mesh Doble Banda</strong>.";
+      } else if (plan > info.max5 && dist === "close") {
+        speedNote.textContent = `Tu plan es de ${plan} Mbps, pero el chip Wi-Fi de este modelo hace tope antes.`;
+        adviceBox.innerHTML = "<strong>¡Tu conexión funciona bien!</strong> Este modelo alcanza su límite máximo de antena (" + info.capLabel + "). Para medir los " + plan + " Mbps completos del plan, usá una PC conectada por <strong>cable de red Gigabit</strong>.";
+      } else {
+        speedNote.textContent = `Aprovechás muy bien tu plan de ${plan} Mbps en esta ubicación.`;
+        adviceBox.innerHTML = "<strong>Ubicación óptima:</strong> Estás en un rango ideal para la banda 5 GHz. Recordá hacer pruebas con la app <strong>Speedtest (Ookla)</strong>.";
+      }
+    }
+  }
+
+  poblarSelector();
+</script>
+</body>
+</html>
